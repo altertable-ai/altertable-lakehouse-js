@@ -18,6 +18,18 @@
 
 - **api:** align query streaming, upload, upsert, and compute-size contracts with client specs v0.13.0
 
+## [0.5.0](https://github.com/altertable-ai/altertable-lakehouse-js/compare/lakehouse-v0.4.1...lakehouse-v0.5.0) (2026-12-06)
+
+
+### Features
+
+* **api:** align query logs and cancellation with spec v0.14.0 ([#31](https://github.com/altertable-ai/altertable-lakehouse-js/issues/31)) ([db7d595](https://github.com/altertable-ai/altertable-lakehouse-js/commit/db7d59565eeb0d8dd5d54397f873019271d438cf))
+
+
+### Bug Fixes
+
+* **query:** preserve UTF-8 across streamed NDJSON boundaries ([#29](https://github.com/altertable-ai/altertable-lakehouse-js/issues/29)) ([5e18ce8](https://github.com/altertable-ai/altertable-lakehouse-js/commit/5e18ce8af67e5562e77718f063c080c4ddd4c70a))
+
 ## [0.4.1](https://github.com/altertable-ai/altertable-lakehouse-js/compare/lakehouse-v0.4.0...lakehouse-v0.4.1) (2026-10-12)
 
 
