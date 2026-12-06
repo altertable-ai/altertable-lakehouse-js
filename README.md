@@ -71,15 +71,21 @@ console.log(result.rows);
 
 ```ts
 const log = await client.getQuery('123e4567-e89b-12d3-a456-426614174000');
-console.log(log);
+console.log(log.percentage); // top-level progress while running; absent when finished
+console.log(log.threads, log.session_catalog, log.session_schema);
 ```
 
+Progress fields (`percentage`, `rows_processed`, `total_rows`) are present together
+while running and omitted when finished or unavailable. A newly submitted query
+may return 404 until its log is recorded; retry polling in that case.
+
 ### cancelQuery
+
+Cancellation uses the query ID only; no session ID is required.
 
 ```ts
 const cancelled = await client.cancelQuery(
   '123e4567-e89b-12d3-a456-426614174000',
-  '123e4567-e89b-12d3-a456-426614174001',
 );
 console.log(cancelled);
 ```

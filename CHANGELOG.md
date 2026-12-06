@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Breaking:** align query logs and cancellation with client specs v0.14.0.
+  `SessionKind` now uses `HTTP` instead of the legacy `Http*` variants, and
+  `cancelQuery(queryId)` no longer accepts a session ID. Query logs expose
+  threads, nullable numeric fingerprint and session catalog/schema metadata;
+  legacy cache counters are optional. Running queries retain top-level progress.
+
 - Preserve split UTF-8 characters across NDJSON metadata, schema and row chunks without re-decoding buffered text.
 
 - Fix package entry points to reference the compiled client and declarations.

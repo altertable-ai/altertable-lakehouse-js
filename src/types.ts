@@ -1,13 +1,6 @@
 export type ComputeSize = 'XS' | 'S' | 'M' | 'L' | 'XL' | '2XL' | '3XL' | '4XL' | 'AUTO';
 export type UploadMode = 'create' | 'append' | 'create_append' | 'overwrite';
-export type SessionKind =
-  | 'ArrowFlightSQL'
-  | 'HttpQuery'
-  | 'HttpCancel'
-  | 'HttpValidate'
-  | 'HttpExplain'
-  | 'HttpAutocomplete'
-  | 'Postgres';
+export type SessionKind = 'ArrowFlightSQL' | 'HTTP' | 'Postgres';
 
 export type AppendPayload = Record<string, unknown>;
 export type AppendRequest = AppendPayload | AppendPayload[];
@@ -62,10 +55,14 @@ export interface CachingStats {
   data_misses: number;
   data_bytes_hits: number;
   data_bytes_misses: number;
-  filehandle_hits: number;
-  filehandle_misses: number;
-  metadata_hits: number;
-  metadata_misses: number;
+  /** Legacy servers may include this counter. */
+  filehandle_hits?: number;
+  /** Legacy servers may include this counter. */
+  filehandle_misses?: number;
+  /** Legacy servers may include this counter. */
+  metadata_hits?: number;
+  /** Legacy servers may include this counter. */
+  metadata_misses?: number;
 }
 
 export interface MemoryStats {
@@ -97,6 +94,10 @@ export interface QueryLog {
   query: string;
   session_id: string;
   client_interface: SessionKind;
+  threads?: number;
+  fingerprint?: number | null;
+  session_catalog?: string | null;
+  session_schema?: string | null;
   error?: string | null;
   stats?: QueryStats | null;
   requested_by?: string | null;

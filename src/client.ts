@@ -243,12 +243,11 @@ export class AltertableLakehouseClient {
     });
   }
 
-  async cancelQuery(queryId: string, sessionId: string): Promise<CancelQueryResponse> {
+  async cancelQuery(queryId: string): Promise<CancelQueryResponse> {
     return this.requestJson<CancelQueryResponse>({
       operation: 'cancelQuery',
       method: 'DELETE',
       path: `/query/${queryId}`,
-      query: { session_id: sessionId },
     });
   }
 
