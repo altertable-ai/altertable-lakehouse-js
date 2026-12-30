@@ -1,3 +1,4 @@
+/** 3XL is the largest size (128 threads). The deprecated 4XL runs as 3XL. */
 export type ComputeSize = 'XS' | 'S' | 'M' | 'L' | 'XL' | '2XL' | '3XL' | '4XL' | 'AUTO';
 export type UploadMode = 'create' | 'append' | 'create_append' | 'overwrite';
 export type SessionKind = 'ArrowFlightSQL' | 'HTTP' | 'Postgres';

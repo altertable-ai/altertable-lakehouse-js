@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align the pinned spec with v0.15.0 and document `4XL` deprecation: the server runs it as `3XL` (128 threads). Preserve existing wire compatibility.
+
 - **Breaking:** align query logs and cancellation with client specs v0.14.0.
   `SessionKind` now uses `HTTP` instead of the legacy `Http*` variants, and
   `cancelQuery(queryId)` no longer accepts a session ID. Query logs expose
